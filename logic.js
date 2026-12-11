@@ -1,25 +1,22 @@
-const container = document.querySelector("#container");
+const container = document.getElementById("container");
 const sizeBtn = document.querySelector("#size-btn");
 const clearBtn = document.querySelector("#clear-btn");
 const modeSelect = document.querySelector("#mode");
 
-const MAX_SIZE = 100;
+const MAX_SIZE = 256;
 let currentSize = 16;
 
 function createGrid(size){
-    container.replaceChildren();
-    const squarePx = container.clientWidth / size;
+    container.innerHTML = "";
+    let squareSize = container.clientWidth / size;
     for (let i = 0; i < size * size; i++) {
         const square = document.createElement("div");
-        square.className = ("square");
-        square.style.width = squarePx + "px";
-        square.style.height = squarePx + "px";
-        square.style.flex = "0 0" + squarePx + "px";
-        square.dataset.shade = "0";
-        square.addEventListener("mouseenter", paint);
+        square.className = "square";
+        square.style.width = squareSize + "px";
+        square.style.height = squareSize + "px";
+        square.addEventListener("mouseover", paint);
         container.appendChild(square);
     }
-    currentSize = size;
 }
 
 function randomColor(){
@@ -28,6 +25,7 @@ function randomColor(){
     const b =  Math.floor(Math.random() * 256);
     return `rgb(${r}, ${g}, ${b})`;
 }
+
 function paint(event){
     const square = event.currentTarget;
     const mode = modeSelect.value;
@@ -53,7 +51,7 @@ function askForSize(){
     if (input===null) return;
     const size = Number(input);
     if (!Number.isInteger(size) || size < 1 || size > MAX_SIZE){
-        alert("Enter a whole number from 1 to 100.");
+        alert("Enter a whole number from 1 to 256.");
         return;
     }
     createGrid(size);
